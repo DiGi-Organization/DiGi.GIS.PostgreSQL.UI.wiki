@@ -1,5 +1,3 @@
-# DiGi.GIS.PostgreSQL.UI Wiki
-
 WPF and WinForms user interface components for managing database connections, spatial tables, and PostGIS queries.
 
 * **Target Frameworks:** `net10.0-windows`, `net10.0-windows7.0`
