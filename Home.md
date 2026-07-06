@@ -2,6 +2,8 @@
 
 WPF and WinForms user interface components for managing database connections, spatial tables, and PostGIS queries.
 
+* **Target Frameworks:** `net10.0-windows`, `net10.0-windows7.0`
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.EPW](https://github.com/ZiolkowskiJakub/DiGi.EPW/wiki)
