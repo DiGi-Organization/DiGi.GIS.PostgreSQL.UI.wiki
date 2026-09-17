@@ -2,6 +2,9 @@ WPF and WinForms user interface components for managing database connections, sp
 
 * **Target Frameworks:** `net10.0-windows`, `net10.0-windows7.0`
 
+### 📖 Guides
+*   [[Loading from scratch|Loading-from-scratch]] - the order of tray-app tasks that rebuilds the database from a BDOT10k export, what each step writes, how to check a load
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.EPW](https://github.com/ZiolkowskiJakub/DiGi.EPW/wiki)
