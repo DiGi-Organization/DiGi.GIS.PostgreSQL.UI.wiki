@@ -42,11 +42,13 @@ The remaining defaults are patience 50, image size 640, batch 16 and seed 0.
    - the project folder is outside `YOLO\models`
    - the run name is free and is not `model`
    - the legacy references file is present when the dataset step is on
-   - the interpreter can load the start weights
+   - the label check detector (`model.pt`) is present when the label check is on
+   - every gate weights file is present when the evaluation is on
+   - the interpreter can load the start weights. With the interpreter box empty, the one found on `PATH` that passes this check is written into the options, because the runner refuses training without one
 5. The options are written to `<ProjectDirectory>\<RunName>.YOLOTrainingRunOptions.json`, next to the run folder rather than inside it, because the runner refuses an existing run folder. That file is the record of the run.
 6. The runner's output is logged line by line. The dataset step reports progress. The exit code is logged by name: *Training* is 6, *Validation* is 7.
 
-Stopping the task kills the whole process tree, interpreter included. What earlier steps wrote stays, and the dataset manifest lets a re-run continue. A stopped training run cannot be resumed, so use a new run name for the next attempt.
+Stopping the task kills the whole process tree, interpreter included. What earlier steps wrote stays. The dataset manifest lets a Re-train run continue an interrupted build; Start from yolo26x.pt does not resume, so to continue a fresh build that was stopped, choose Re-train and set the start weights back to `yolo26x.pt` and the epochs to 300. A stopped training run cannot be resumed, so use a new run name for the next attempt.
 
 ## 4. Result and gate
 
