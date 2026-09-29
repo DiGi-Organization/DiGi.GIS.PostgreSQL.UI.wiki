@@ -4,6 +4,7 @@ WPF and WinForms user interface components for managing database connections, sp
 
 ### 📖 Guides
 *   [[Loading from scratch|Loading-from-scratch]] - the order of tray-app tasks that rebuilds the database from a BDOT10k export, what each step writes, how to check a load
+*   [[YOLO detector training|YOLO-detector-training]] - the tray-app task that retrains the building detector: the two scenarios, what is checked before launch, where the weights go and how they are gated
 
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
