@@ -64,6 +64,14 @@ When the run name and project directory name a folder that holds an unfinished `
 
 **Closing the application or a power cut still stops the run.** Resume shortens the recovery; it does not make a run survive an interruption.
 
+### Stalls and automatic resume
+
+A training can stop producing output while staying alive — a data-loader deadlock holds the GPU with every process at 0 % CPU — or its process can die with a driver fault. The dialog's **Automatic resumes** (default 3) and **Stall limit (minutes)** (empty for the runner's 15) set `AutoResumeCount` and `InactivityTimeout`, and are enabled only with the Training step.
+
+- A stall (no output for the limit) or a crash is continued from `weights\last.pt`, up to the count, each time after copying the checkpoint to `weights\last_autoresume<N>_<yyyyMMdd_HHmmss>.pt`.
+- A stop from the tray, a preflight refusal and a finished checkpoint are never resumed. An operator resume above is unchanged by these settings.
+- The runner logs `Training stalled at epoch E (last output hh:mm:ss) - automatic resume N of M`, or `Training exited with code X - automatic resume N of M`, and prints `Resumed automatically N time(s): …` at the end. A run that exhausts the count fails with the last reason named.
+
 ## 5. Result and gate
 
 - The trained weights are copied to `<ProjectDirectory>\<RunName>\<RunName>.pt`. The run log records the SHA-256 of both the start weights and the output weights. **`model.pt` is never overwritten.**
