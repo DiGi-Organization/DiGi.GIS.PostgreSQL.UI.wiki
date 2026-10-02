@@ -45,12 +45,26 @@ The remaining defaults are patience 50, image size 640, batch 16 and seed 0.
    - the label check detector (`model.pt`) is present when the label check is on
    - every gate weights file is present when the evaluation is on
    - the interpreter can load the start weights. With the interpreter box empty, the one found on `PATH` that passes this check is written into the options, because the runner refuses training without one
-5. The options are written to `<ProjectDirectory>\<RunName>.YOLOTrainingRunOptions.json`, next to the run folder rather than inside it, because the runner refuses an existing run folder. That file is the record of the run.
+5. The options are written to `<ProjectDirectory>\<RunName>.YOLOTrainingRunOptions.json`, next to the run folder rather than inside it, because the runner refuses an existing run folder. That file is the record of the run. A resume writes `<RunName>.resume-<yyyyMMdd_HHmmss>.YOLOTrainingRunOptions.json` instead, so the original run's file is never overwritten.
 6. The runner's output is logged line by line. The dataset step reports progress. The exit code is logged by name: *Training* is 6, *Validation* is 7.
 
-Stopping the task kills the whole process tree, interpreter included. What earlier steps wrote stays. The dataset manifest lets a Re-train run continue an interrupted build; Start from yolo26x.pt does not resume, so to continue a fresh build that was stopped, choose Re-train and set the start weights back to `yolo26x.pt` and the epochs to 300. A stopped training run cannot be resumed, so use a new run name for the next attempt.
+Stopping the task kills the whole process tree, interpreter included. What earlier steps wrote stays. The dataset manifest lets a Re-train run continue an interrupted build; Start from yolo26x.pt does not resume, so to continue a fresh build that was stopped, choose Re-train and set the start weights back to `yolo26x.pt` and the epochs to 300. A training that was stopped, stalled or crashed is resumed from the dialog — see §4.
 
-## 4. Result and gate
+## 4. Resuming an interrupted run
+
+A training stopped mid-epoch — from the tray, by a crash, or by a stall — is not lost. `last.pt` holds the epoch, the optimizer state and every argument the run was started with, so the run can continue where it stopped.
+
+When the run name and project directory name a folder that holds an unfinished `weights\last.pt` and no completed `<RunName>.pt`, the dialog shows `Interrupted at epoch N of M - resume it?` and offers **Resume interrupted run**.
+
+- Ticking it locks what a resume cannot change: the start weights, epochs, patience, image size, batch and seed come from the checkpoint, and the dataset build is switched off. Device, interpreter, working directory, gate weights and the steps after training stay editable; the Training step is still required.
+- The run continues `last.pt` at the next epoch in the same folder, then copies, re-checks, validates and evaluates exactly as a fresh run.
+- A resumed run is **not bit-identical** to an uninterrupted one (the dataloader RNG restarts).
+- A resume writes its own `<RunName>.resume-<yyyyMMdd_HHmmss>.YOLOTrainingRunOptions.json`; the original run's file is never overwritten.
+- The tray refuses before launch what the runner refuses: the training step not selected, the dataset step selected, a missing folder or `last.pt`, a completed `<RunName>.pt`, and a checkpoint that is unreadable, finished, records a missing dataset, or records a project or name that was moved or renamed.
+
+**Closing the application or a power cut still stops the run.** Resume shortens the recovery; it does not make a run survive an interruption.
+
+## 5. Result and gate
 
 - The trained weights are copied to `<ProjectDirectory>\<RunName>\<RunName>.pt`. The run log records the SHA-256 of both the start weights and the output weights. **`model.pt` is never overwritten.**
 - The evaluation compares the gate weights (the incumbents named in the dialog) with the new weights, row by row.
@@ -58,4 +72,4 @@ Stopping the task kills the whole process tree, interpreter included. What earli
 
 ---
 
-Related: ZiolkowskiJakub/DiGi.GIS.PostgreSQL.UI#19, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#15, ZiolkowskiJakub/DiGi.YOLO#16.
+Related: ZiolkowskiJakub/DiGi.GIS.PostgreSQL.UI#19, ZiolkowskiJakub/DiGi.GIS.PostgreSQL.UI#21, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#15, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#16, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#17, ZiolkowskiJakub/DiGi.YOLO#16.
