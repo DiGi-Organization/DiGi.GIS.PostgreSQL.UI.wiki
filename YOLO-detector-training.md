@@ -54,7 +54,7 @@ Stopping the task kills the whole process tree, interpreter included. What earli
 
 A training stopped mid-epoch — from the tray, by a crash, or by a stall — is not lost. `last.pt` holds the epoch, the optimizer state and every argument the run was started with, so the run can continue where it stopped.
 
-When the run name and project directory name a folder that holds an unfinished `weights\last.pt` and no completed `<RunName>.pt`, the dialog shows `Interrupted at epoch N of M - resume it?` and offers **Resume interrupted run**.
+When the run name and project directory name a folder that holds an unfinished `weights\last.pt` and no completed `<RunName>.pt`, the dialog shows `Interrupted after epoch N of M - resume at epoch N+1?` (N is the last completed epoch; the runner logs the same resume as "Resuming … from epoch N+1 of M") and offers **Resume interrupted run**.
 
 - Ticking it locks what a resume cannot change: the start weights, epochs, patience, image size, batch and seed come from the checkpoint, and the dataset build is switched off. Device, interpreter, working directory, gate weights and the steps after training stay editable; the Training step is still required.
 - The run continues `last.pt` at the next epoch in the same folder, then copies, re-checks, validates and evaluates exactly as a fresh run.
