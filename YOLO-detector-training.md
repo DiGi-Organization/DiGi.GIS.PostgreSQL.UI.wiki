@@ -70,7 +70,7 @@ A training can stop producing output while staying alive — a data-loader deadl
 
 - A stall (no output for the limit) or a crash is continued from `weights\last.pt`, up to the count, each time after copying the checkpoint to `weights\last_autoresume<N>_<yyyyMMdd_HHmmss>.pt`.
 - A stop from the tray, a preflight refusal and a finished checkpoint are never resumed. An operator resume above is unchanged by these settings.
-- The runner logs `Training stalled at epoch E (last output hh:mm:ss) - automatic resume N of M`, or `Training exited with code X at epoch E - automatic resume N of M`, preceded by the last 30 lines of the crashed attempt's error output (`  | …`, its traceback), and prints `Resumed automatically N time(s): …` at the end. A run that exhausts the count fails with the last reason named.
+- The runner logs `Training stalled at epoch E (last output hh:mm:ss) - automatic resume N of M`, or `Training exited with code X at epoch E - automatic resume N of M`, preceded by the last 30 lines of the crashed attempt's error output (`  | …`, its traceback), or by `The attempt that exited with code X wrote no error output - …` when a process ended from outside wrote none. The attempt that ends the run is logged the same way, ending `- no automatic resume left (M of M used)` (or `- automatic resume is off (AutoResumeCount 0)`), and the closing `Resumed automatically N time(s): Stalled at epoch E (hh:mm:ss), …` names the same interrupted epochs, and prints `Resumed automatically N time(s): …` at the end. A run that exhausts the count fails with the last reason named.
 
 ## 5. Result and gate
 
