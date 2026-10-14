@@ -1,8 +1,8 @@
 # YOLO detector training
 
-The tray-app task **Train YOLO detector** (`UIYOLOTrainingTask`) retrains the building detector that the *Predict year built* task scores imagery with. It covers the procedure of ZiolkowskiJakub/DiGi.GIS.YOLO.UI#12 in one run: dataset build, label check, training, validation on the Test split, and detector evaluation. Before this task, that procedure was a sequence of console commands and `python train.py` calls with paths typed by hand.
+The tray-app task **Train YOLO detector** (`UIYOLOTrainingTask`) retrains the building detector that the *Predict year built* task scores imagery with. It covers the procedure of DiGi-Organization/DiGi.GIS.YOLO.UI#12 in one run: dataset build, label check, training, validation on the Test split, and detector evaluation. Before this task, that procedure was a sequence of console commands and `python train.py` calls with paths typed by hand.
 
-The run happens in the headless runner `DiGi.GIS.YOLO.UI.ConsoleApp --train <options file>` (ZiolkowskiJakub/DiGi.GIS.YOLO.UI#15). This is the same executable *Predict year built* uses, so the task appears in the client tab only where that runner is deployed.
+The run happens in the headless runner `DiGi.GIS.YOLO.UI.ConsoleApp --train <options file>` (DiGi-Organization/DiGi.GIS.YOLO.UI#15). This is the same executable *Predict year built* uses, so the task appears in the client tab only where that runner is deployed.
 
 ---
 
@@ -76,8 +76,8 @@ A training can stop producing output while staying alive — a data-loader deadl
 
 - The trained weights are copied to `<ProjectDirectory>\<RunName>\<RunName>.pt`. The run log records the SHA-256 of both the start weights and the output weights. **`model.pt` is never overwritten.**
 - The evaluation compares the gate weights (the incumbents named in the dialog) with the new weights, row by row.
-- Shipping or holding the new weights is a manual decision made from that table (ZiolkowskiJakub/DiGi.GIS.YOLO.UI#12, Part 3 step 7). To ship them, replace the runner's `model.pt` by hand, then re-run *Predict year built* for the counties that need it.
+- Shipping or holding the new weights is a manual decision made from that table (DiGi-Organization/DiGi.GIS.YOLO.UI#12, Part 3 step 7). To ship them, replace the runner's `model.pt` by hand, then re-run *Predict year built* for the counties that need it.
 
 ---
 
-Related: ZiolkowskiJakub/DiGi.GIS.PostgreSQL.UI#19, ZiolkowskiJakub/DiGi.GIS.PostgreSQL.UI#21, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#15, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#16, ZiolkowskiJakub/DiGi.GIS.YOLO.UI#17, ZiolkowskiJakub/DiGi.YOLO#16.
+Related: DiGi-Organization/DiGi.GIS.PostgreSQL.UI#19, DiGi-Organization/DiGi.GIS.PostgreSQL.UI#21, DiGi-Organization/DiGi.GIS.YOLO.UI#15, DiGi-Organization/DiGi.GIS.YOLO.UI#16, DiGi-Organization/DiGi.GIS.YOLO.UI#17, DiGi-Organization/DiGi.YOLO#16.

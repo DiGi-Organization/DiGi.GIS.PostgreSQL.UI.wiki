@@ -69,14 +69,14 @@ All reads against the API, none against a `.conf` (see `Coding - Deployed WebAPI
 3. **Run steps 4 and 5 with the app that carries the current build.** The pick and the pool rules are in `DiGi.GIS.PostgreSQL`; an older tray app runs the older rules against the same database without complaint.
 4. **`orto_datas.subdivision_id`** is a copy of the building's column taken at download or *Refresh OrtoDatas* time; it is NULL for everything downloaded before step 4 ran. Nothing reads it for a measurement (`subdivisionlinksbycountyid` reports the gap); it is not a reason to re-download.
 5. **Figures do not reconcile across levels.** Districts' figures need not equal the sum of their neighbourhoods' (Mokotów 194 777 against 355 214). The building side is built to stay bounded regardless; do not expect per-building totals to add up to a district.
-6. **Multi-part counties.** After step 3 read `gis/building2d/countypartmismatches` for the 18 multi-part codes before going on: a building filed under a sibling part reads back missing from every table keyed on `(county_id, reference)`. The history is [#68](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/68) and the guideline's section 3.
+6. **Multi-part counties.** After step 3 read `gis/building2d/countypartmismatches` for the 18 multi-part codes before going on: a building filed under a sibling part reads back missing from every table keyed on `(county_id, reference)`. The history is [#68](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/68) and the guideline's section 3.
 
 ---
 
 ## Related
 
 - Rules: `DiGi.Maintenance/documentation/AI Guidelines/Coding - GIS Administrative Data.md`
-- Attribution to the smallest container: [DiGi.GIS.PostgreSQL#77](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/77); runs and evidence: [#78](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/78); in-memory refresh: [#79](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/79); occupancy from the smallest figured container: [#80](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/80); polygon reads: [#75](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/75), [#76](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/76)
-- Parent chain of the administrative rows: [#14](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/14), [#15](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/15)
-- Point-in-polygon at scale: [DiGi.Geometry#5](https://github.com/ZiolkowskiJakub/DiGi.Geometry/issues/5)
-- Year built pipeline, once the imagery is in: [Running a County](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/wiki/Running-a-County)
+- Attribution to the smallest container: [DiGi.GIS.PostgreSQL#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77); runs and evidence: [#78](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/78); in-memory refresh: [#79](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/79); occupancy from the smallest figured container: [#80](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/80); polygon reads: [#75](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/75), [#76](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/76)
+- Parent chain of the administrative rows: [#14](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/14), [#15](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/15)
+- Point-in-polygon at scale: [DiGi.Geometry#5](https://github.com/DiGi-Organization/DiGi.Geometry/issues/5)
+- Year built pipeline, once the imagery is in: [Running a County](https://github.com/DiGi-Organization/DiGi.GIS.YOLO.UI/wiki/Running-a-County)
