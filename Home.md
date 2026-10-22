@@ -13,7 +13,6 @@ WPF and WinForms user interface components for managing database connections, sp
 *   [DiGi.GIS.Emgu.CV](https://github.com/DiGi-Organization/DiGi.GIS.Emgu.CV/wiki)
 *   [DiGi.GIS.IO](https://github.com/DiGi-Organization/DiGi.GIS.IO/wiki)
 *   [DiGi.GIS.PostgreSQL](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/wiki)
-*   [DiGi.GIS.PostgreSQL.WebAPI](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL.WebAPI/wiki)
 *   [DiGi.PostgreSQL](https://github.com/DiGi-Organization/DiGi.PostgreSQL/wiki)
 *   [DiGi.Serilog](https://github.com/DiGi-Organization/DiGi.Serilog/wiki)
 *   [DiGi.UI.Windows](https://github.com/DiGi-Organization/DiGi.UI.Windows/wiki)
